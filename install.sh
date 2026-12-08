@@ -1,6 +1,6 @@
 #!/bin/sh
 # UU NLBW Theme Pack
-# ByteDance-palette charts + mobile layout for luci-app-nlbwmon (OpenWrt 25.x)
+# Tech-palette charts + mobile layout for luci-app-nlbwmon (OpenWrt 25.x)
 set -eu
 
 RAW="${UU_NLBW_RAW:-https://raw.githubusercontent.com/MichaelJiangg/uulink-traffic-monitor/main}"

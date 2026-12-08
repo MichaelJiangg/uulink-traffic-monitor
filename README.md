@@ -1,26 +1,26 @@
-# UU NLBW Theme Pack
+# UULink 流量监控主题
 
-给 OpenWrt 25.x 的 `luci-app-nlbwmon`（带宽监控）换一套**字节跳动品牌配色**，并适配手机端排版。
+给 OpenWrt 25.x 的 `luci-app-nlbwmon`（带宽监控）换一套更清爽的界面，桌面和手机都能看清每台设备的流量。
 
-> 只替换 LuCI 视图文件，不改 nlbwmon 本体，不影响流量统计逻辑。
+## 使用场景
+
+连上 Wi-Fi 后，经常不知道流量到底被哪些设备用掉了：哪台在偷跑、这个月套餐还剩多少、后台数据在手机上看不清楚。
+
+这个主题把 nlbwmon 的流量数据整理成能读的图表和表格，并重新做了手机端排版，出门在外用手机就能看设备用量。
 
 ## 预览
 
 **Web 端**
 
-![Web 端](docs/images/web.png)
+![Web 端](https://github.com/MichaelJiangg/uulink-traffic-monitor/raw/main/docs/images/web.png)
 
-**移动端：饼图与 KPI**
-
-<img src="docs/images/mobile-charts.png" width="300">
-
-**移动端：主机表格（横向滚动）**
-
-<img src="docs/images/mobile-table.png" width="300">
+| 移动端：饼图与 KPI | 移动端：主机表格 |
+|:---:|:---:|
+| <img src="https://github.com/MichaelJiangg/uulink-traffic-monitor/raw/main/docs/images/mobile-charts.png" width="320"> | <img src="https://github.com/MichaelJiangg/uulink-traffic-monitor/raw/main/docs/images/mobile-table.png" width="320"> |
 
 ## 效果
 
-- 饼图配色：深蓝 `#325AB4`、亮蓝 `#3C8CFF`、青 `#00C8D2`、薄荷 `#5EEAD4`，替代原来的红→黄→绿高饱和配色
+- 饼图改用深蓝、亮蓝、青、薄荷的低饱和配色，替代原来的红黄绿高饱和色
 - 饼图位图从 200×200 放大到 280×280，桌面和手机上都更清晰
 - 手机端（≤600px）：
   - 饼图单列居中，KPI 横排
@@ -54,7 +54,6 @@ sh /tmp/uu-nlbw.sh
 
 装完在浏览器里**硬刷新**（Cmd+Shift+R / Ctrl+Shift+R），进 LuCI → 服务 → 带宽监控。
 
-
 ## 方式二：本地 apk 包
 
 从 [Releases](https://github.com/MichaelJiangg/uulink-traffic-monitor/releases) 下载 `luci-app-nlbwmon-26.339.72443~397a3fe-r3.apk`，然后：
@@ -78,14 +77,9 @@ sh /tmp/uu-nlbw-uninstall.sh
 
 ## 注意
 
-- 这是直接覆盖 `luci-app-nlbwmon` 的视图文件，`apk upgrade` 升级该包后会恢复原样，需要重跑安装脚本。
+- 这是直接覆盖 `luci-app-nlbwmon` 的视图文件，`apk upgrade` 升级该包后会恢复原样，需要重跑安装脚本或重装本地 apk。
 - 改动只影响前端展示，不会影响 nlbwmon 的记账和数据库。
 - 备份文件保留在 `/www/luci-static/resources/view/` 和 `/usr/share/luci/menu.d/`，随时可手动还原。
-- 配色来源：字节跳动官网品牌色（`#325AB4` / `#3C8CFF` / `#00C8D2` / `#5EEAD4`）。
-
-## License
-
-本项目修改的文件源自 [LuCI](https://github.com/openwrt/luci)（Apache-2.0），衍生部分同样以 Apache-2.0 发布，见 [LICENSE](LICENSE)。
 
 ## Skill 形态
 
@@ -97,5 +91,11 @@ sh /tmp/uu-nlbw-uninstall.sh
 install.sh      # 一键安装
 uninstall.sh    # 还原最近一次备份
 files/          # 覆盖用的三个文件
+upstream/       # 上游 luci-app-nlbwmon 原始文件（构建同名 apk 用）
 skill/          # agent 安装说明
+docs/images/    # 预览截图
 ```
+
+## License
+
+本项目修改的文件源自 [LuCI](https://github.com/openwrt/luci)（Apache-2.0），衍生部分同样以 Apache-2.0 发布，见 [LICENSE](LICENSE)。

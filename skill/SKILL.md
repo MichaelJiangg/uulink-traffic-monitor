@@ -1,6 +1,6 @@
 ---
 name: uu-nlbwmon-theme
-description: 给 OpenWrt 25.x 的 luci-app-nlbwmon 安装字节跳动配色与手机端排版。当用户要求美化带宽监控页面、改饼图配色、修复手机端 nlbwmon 排版时使用。
+description: 给 OpenWrt 25.x 的 luci-app-nlbwmon 换科技感配色并适配手机端排版。当用户要求美化带宽监控页面、改饼图配色、修复手机端 nlbwmon 排版时使用。
 metadata:
   requires:
     bins: ["ssh", "wget"]
