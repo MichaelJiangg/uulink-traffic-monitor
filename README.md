@@ -1,0 +1,61 @@
+# UU NLBW Theme Pack
+
+给 OpenWrt 25.x 的 `luci-app-nlbwmon`（带宽监控）换一套**字节跳动品牌配色**，并适配手机端排版。
+
+> 只替换 LuCI 视图文件，不改 nlbwmon 本体，不影响流量统计逻辑。
+
+## 效果
+
+- 饼图配色：深蓝 `#325AB4`、亮蓝 `#3C8CFF`、青 `#00C8D2`、薄荷 `#5EEAD4`，替代原来的红→黄→绿高饱和配色
+- 饼图位图从 200×200 放大到 280×280，桌面和手机上都更清晰
+- 手机端（≤600px）：
+  - 饼图单列居中，KPI 横排
+  - 主机数据表改回真表格 + 横向滚动，恢复表头，一行一台主机
+  - 标签页横向滚动，字号和内边距收紧
+- 菜单名改为中文「带宽监控」
+
+## 支持环境
+
+| 项 | 要求 |
+|---|---|
+| 系统 | OpenWrt 25.12（apk 包管理） |
+| 插件 | `luci-app-nlbwmon` 26.339.72443（25.12 官方源版本） |
+| 架构 | 任意（纯前端文件，与架构无关） |
+
+其他版本大概率也能用，但视图结构变了可能错位。
+
+## 一键安装
+
+```sh
+wget -O /tmp/uu-nlbw.sh https://raw.githubusercontent.com/MichaelJiangg/uulink-traffic-monitor/main/install.sh
+sh /tmp/uu-nlbw.sh
+```
+
+脚本会：
+
+1. 安装 `luci-app-nlbwmon` 和中文语言包（已装则跳过）
+2. 备份现有 `display.js`、`nlbw.css`、菜单文件（`.uu.bak-时间戳`）
+3. 覆盖为本项目的版本
+4. 清理 LuCI 缓存并重启 uhttpd
+
+装完在浏览器里**硬刷新**（Cmd+Shift+R / Ctrl+Shift+R），进 LuCI → 服务 → 带宽监控。
+
+## 卸载
+
+```sh
+wget -O /tmp/uu-nlbw-uninstall.sh https://raw.githubusercontent.com/MichaelJiangg/uulink-traffic-monitor/main/uninstall.sh
+sh /tmp/uu-nlbw-uninstall.sh
+```
+
+会还原最近一次备份。
+
+## 注意
+
+- 这是直接覆盖 `luci-app-nlbwmon` 的视图文件，`apk upgrade` 升级该包后会恢复原样，需要重跑安装脚本。
+- 改动只影响前端展示，不会影响 nlbwmon 的记账和数据库。
+- 备份文件保留在 `/www/luci-static/resources/view/` 和 `/usr/share/luci/menu.d/`，随时可手动还原。
+- 配色来源：字节跳动官网品牌色（`#325AB4` / `#3C8CFF` / `#00C8D2` / `#5EEAD4`）。
+
+## License
+
+本项目修改的文件源自 [LuCI](https://github.com/openwrt/luci)（Apache-2.0），衍生部分同样以 Apache-2.0 发布，见 [LICENSE](LICENSE)。
