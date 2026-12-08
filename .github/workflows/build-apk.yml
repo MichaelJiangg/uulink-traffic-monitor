@@ -30,18 +30,20 @@ jobs:
       - name: Build package
         run: |
           rm -rf /tmp/buildroot && mkdir -p /tmp/buildroot
-          cp -a files/www files/usr /tmp/buildroot/
+          cp -a upstream/. /tmp/buildroot/
+          cp -a files/. /tmp/buildroot/
           mkdir -p dist
           sudo /tmp/apk-tools/build/src/apk mkpkg --files /tmp/buildroot \
-            --info name:uulink-traffic-monitor \
-            --info version:1.0.0-r1 \
-            --info description:"UULink traffic monitor theme for luci-app-nlbwmon" \
+            --info name:luci-app-nlbwmon \
+            --info version:26.339.72443~397a3fe-r2 \
+            --info description:"luci-app-nlbwmon with UULink theme (ByteDance palette + mobile layout)" \
             --info arch:noarch \
             --info license:Apache-2.0 \
-            --info origin:uulink-traffic-monitor \
+            --info origin:luci \
             --info url:https://github.com/MichaelJiangg/uulink-traffic-monitor \
-            --info depends:luci-app-nlbwmon \
-            --output dist/uulink-traffic-monitor-1.0.0-r1.apk
+            --info depends:luci-base \
+            --info depends:nlbwmon \
+            --output "dist/luci-app-nlbwmon-26.339.72443~397a3fe-r2.apk"
           ls -la dist/
 
       - uses: actions/upload-artifact@v4
