@@ -59,3 +59,16 @@ sh /tmp/uu-nlbw-uninstall.sh
 ## License
 
 本项目修改的文件源自 [LuCI](https://github.com/openwrt/luci)（Apache-2.0），衍生部分同样以 Apache-2.0 发布，见 [LICENSE](LICENSE)。
+
+## Skill 形态
+
+`skill/SKILL.md` 是给 DSH / Codex 这类 agent 用的安装说明，配合 `install.sh` 和 `files/` 使用，适合让 agent 帮你装到多台设备上。
+
+## 目录
+
+```
+install.sh      # 一键安装
+uninstall.sh    # 还原最近一次备份
+files/          # 覆盖用的三个文件
+skill/          # agent 安装说明
+```
