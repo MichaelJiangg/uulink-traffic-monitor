@@ -4,6 +4,20 @@
 
 > 只替换 LuCI 视图文件，不改 nlbwmon 本体，不影响流量统计逻辑。
 
+## 预览
+
+**Web 端**
+
+![Web 端](docs/images/web.png)
+
+**移动端：饼图与 KPI**
+
+<img src="docs/images/mobile-charts.png" width="300">
+
+**移动端：主机表格（横向滚动）**
+
+<img src="docs/images/mobile-table.png" width="300">
+
 ## 效果
 
 - 饼图配色：深蓝 `#325AB4`、亮蓝 `#3C8CFF`、青 `#00C8D2`、薄荷 `#5EEAD4`，替代原来的红→黄→绿高饱和配色
