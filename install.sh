@@ -36,6 +36,13 @@ log "==> installing luci-app-nlbwmon"
 apk add luci-app-nlbwmon luci-i18n-nlbwmon-zh-cn >/dev/null 2>&1 || \
   apk add luci-app-nlbwmon luci-i18n-nlbwmon-zh-cn
 
+VER="$(apk list --installed 2>/dev/null | grep -o 'luci-app-nlbwmon-[0-9][^ ]*' | sed 's/^luci-app-nlbwmon-//' | head -1)"
+case "$VER" in
+  26.339*) : ;;
+  "") log "[warn] luci-app-nlbwmon version not detected" ;;
+  *) log "[warn] theme built for 26.339, found $VER - layout may differ" ;;
+esac
+
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 

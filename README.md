@@ -34,7 +34,22 @@
 |---|---|
 | 系统 | OpenWrt 25.12（apk 包管理） |
 | 插件 | `luci-app-nlbwmon` 26.339.72443（25.12 官方源版本） |
-| 架构 | 任意（纯前端文件，与架构无关） |
+| 架构 | 任意（纯前端文件，与硬件无关） |
+
+兼容性与机型无关，只看固件里的 `luci-app-nlbwmon` 版本：
+
+| 固件 | nlbwmon 版本 | 状态 |
+|---|---|---|
+| OpenWrt 25.12（F50 / U30 Air 等） | 26.339.72443 | 已验证 |
+| OpenWrt 24.10 | 26.301.70438 | 视图结构一致，未实测 |
+
+检查版本：
+
+```sh
+. /etc/openwrt_release; echo "$DISTRIB_RELEASE"
+apk list --installed 2>/dev/null | grep nlbwmon   # 25.x
+opkg list-installed | grep nlbwmon                # 24.x
+```
 
 其他版本大概率也能用，但视图结构变了可能错位。
 
