@@ -35,15 +35,16 @@ jobs:
           mkdir -p dist
           sudo /tmp/apk-tools/build/src/apk mkpkg --files /tmp/buildroot \
             --info name:luci-app-nlbwmon \
-            --info version:26.339.72443~397a3fe-r2 \
+            --info version:26.339.72443~397a3fe-r3 \
             --info description:"luci-app-nlbwmon with UULink theme (ByteDance palette + mobile layout)" \
             --info arch:noarch \
             --info license:Apache-2.0 \
             --info origin:luci \
             --info url:https://github.com/MichaelJiangg/uulink-traffic-monitor \
             --info depends:luci-base \
+            --info depends:luci-lib-chartjs \
             --info depends:nlbwmon \
-            --output "dist/luci-app-nlbwmon-26.339.72443~397a3fe-r2.apk"
+            --output "dist/luci-app-nlbwmon-26.339.72443~397a3fe-r3.apk"
           ls -la dist/
 
       - uses: actions/upload-artifact@v4
