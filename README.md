@@ -54,6 +54,19 @@ sh /tmp/uu-nlbw.sh
 
 装完在浏览器里**硬刷新**（Cmd+Shift+R / Ctrl+Shift+R），进 LuCI → 服务 → 带宽监控。
 
+
+## 方式二：本地 apk 包
+
+从 [Releases](https://github.com/MichaelJiangg/uulink-traffic-monitor/releases) 下载 `luci-app-nlbwmon-26.339.72443~397a3fe-r3.apk`，然后：
+
+```sh
+apk add --allow-untrusted './luci-app-nlbwmon-26.339.72443~397a3fe-r3.apk'
+```
+
+这个包与官方包同名（r3），会替换官方 r1 版本，保留 `luci-base`、`luci-lib-chartjs`、`nlbwmon` 依赖，装完同样硬刷新。
+
+> 仓库里的 `.github/workflows/build-apk.yml` 会在 push 时用 apk-tools 3.0.5 自动构建并上传 artifact，改完 `files/` 后可以从 Actions 里取新包。
+
 ## 卸载
 
 ```sh
